@@ -1,11 +1,13 @@
 package com.examly.springapp.model;
 
-import jakarta.annotation.Generated;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
+
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -18,22 +20,23 @@ import lombok.NoArgsConstructor;
 @Entity
 @Data
 @Builder 
-@Table(name="OrderItems")
+@Table(name="order_items")
 public class OrderItem {
 
     @Id 
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int orderItemId;
+    private long id;
 
     private long productId;
     private int quantity;
     private double priceAtPurchase;
+    
+    @JsonIgnore
     private double subTotal;
 
     @ManyToOne
     private Product product;
     @ManyToOne
-    // @JoinColumn(name = "orderId")
     private Order order;
     
 }

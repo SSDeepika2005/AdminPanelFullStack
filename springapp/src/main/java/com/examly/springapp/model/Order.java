@@ -3,7 +3,7 @@ package com.examly.springapp.model;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import jakarta.annotation.Generated;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,21 +20,21 @@ import lombok.NoArgsConstructor;
 @Data
 @Builder
 @NoArgsConstructor
-@Table(name="Order")
+@Table(name="orders")
 public class Order {
 
    
    
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private long orderId;
+    private long id;
 
    private String customerName;
    private String customerEmail;
    private String shippingAddress;
-//    private String orderItems;
+
    private double totalAmount;
-   private String orderStatus;
+   private String status;
 
    private LocalDateTime orderDate;
    

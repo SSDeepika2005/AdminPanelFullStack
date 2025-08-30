@@ -7,6 +7,6 @@ public class OrderItemCreateRequest {
 
     private long productId;
     private int quantity;
-    // private double priceAtPurchase;
+   
 
 }

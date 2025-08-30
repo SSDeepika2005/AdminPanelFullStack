@@ -1,6 +1,6 @@
 package com.examly.springapp.model;
 
-import jakarta.annotation.Generated;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,14 +12,14 @@ import lombok.Data;
 @Entity
 @Data
 @Builder
-@Table(name="Product")
+@Table(name="products")
 public class Product {
 
     
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     
-    private double id;
+    private long id;
     private String name;
     private String description;
     private double price;

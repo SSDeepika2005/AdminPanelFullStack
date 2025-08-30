@@ -2,8 +2,9 @@ package com.examly.springapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseBody;
+
 import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.dto.OrderCreateRequest;
@@ -21,7 +22,9 @@ public class OrderController {
     {
         this.orderservice=os;
     }
-public ResponseEntity<?>createOrder(@RequestBody OrderCreateRequest dto)
+
+    @PostMapping("/api/orders")
+public ResponseEntity<Order>createOrder(@RequestBody OrderCreateRequest dto)
 {
     Order order = null;
     try {

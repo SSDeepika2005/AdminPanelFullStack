@@ -1,6 +1,6 @@
 package com.examly.springapp.dto;
 
-import java.time.LocalDateTime;
+
 import java.util.List;
 
 import lombok.Data;
@@ -13,10 +13,7 @@ import lombok.Data;
   private String shippingAddress;
   private List<OrderItemCreateRequest>orderItems;
   
-  // private int id;
-  // private double totalAmount;
-  // private String status;
-  // private LocalDateTime orderDate;
+  
 
 
 }

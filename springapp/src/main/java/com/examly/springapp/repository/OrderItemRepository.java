@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.examly.springapp.model.OrderItem;
 
-public interface OrderItemRepository extends JpaRepository<OrderItem,Integer>{
+public interface OrderItemRepository extends JpaRepository<OrderItem,Long>{
 
 }
