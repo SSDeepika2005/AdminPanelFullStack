@@ -55,10 +55,18 @@ public class OrderService {
         OrderItem orderitem=new OrderItem();
         orderitem.setProduct(product);
         orderitem.setQuantity(itemdto.getQuantity());
-        
+        orderitem.setPriceAtPurchase(product.getPrice());
+        orderitem.setOrder(o);
 
-    }    
-// repo.save(o);
+        items.add(orderitem);
+        totalAmount+=product.getPrice()*itemdto.getQuantity();
+
+
+    }   
+    
+    o.setOrderItems(items);
+    o.setTotalAmount(totalAmount);
+   return repo.save(o);
 
 
    }
