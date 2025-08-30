@@ -1,6 +1,5 @@
 package com.examly.springapp.model;
-
-
+/* 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -30,7 +29,7 @@ public class OrderItem {
     private long productId;
     private int quantity;
     private double priceAtPurchase;
-    
+
     @JsonIgnore
     private double subTotal;
 
@@ -39,4 +38,36 @@ public class OrderItem {
     @ManyToOne
     private Order order;
     
+}*/
+
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class OrderItem {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Integer quantity;
+
+    private Double priceAtPurchase;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id", nullable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Order order;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id", nullable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Product product;
 }
+

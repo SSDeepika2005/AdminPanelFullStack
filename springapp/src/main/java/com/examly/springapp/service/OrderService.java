@@ -1,5 +1,5 @@
 package com.examly.springapp.service;
-
+/*
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,3 +72,81 @@ public class OrderService {
 
    }
 }
+*/
+
+
+
+import com.examly.springapp.model.Order;
+import com.examly.springapp.model.OrderItem;
+import com.examly.springapp.model.Product;
+import com.examly.springapp.repository.OrderRepository;
+import com.examly.springapp.repository.ProductRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+
+@Service
+public class OrderService {
+
+    @Autowired
+    private ProductRepository productRepository;
+    @Autowired
+    private OrderRepository orderRepository;
+
+    public Order createOrder(Map<String, Object> payload) {
+        String customerName = (String) payload.get("customerName");
+        String customerEmail = (String) payload.get("customerEmail");
+        String shippingAddress = (String) payload.get("shippingAddress");
+
+        List<Map<String, Object>> items = (List<Map<String, Object>>) payload.get("orderItems");
+        List<OrderItem> orderItems = new ArrayList<>();
+        double total = 0.0;
+
+        for (Map<String, Object> item : items) {
+            Long productId = Long.valueOf(item.get("productId").toString());
+            int quantity = (int) item.get("quantity");
+
+            Product product = productRepository.findById(productId)
+                    .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+
+            if (product.getStockQuantity() < quantity) {
+                throw new IllegalArgumentException("Insufficient stock");
+            }
+
+            product.setStockQuantity(product.getStockQuantity() - quantity);
+            productRepository.save(product);
+
+            OrderItem orderItem = new OrderItem();
+            orderItem.setProduct(product);
+            orderItem.setQuantity(quantity);
+            orderItem.setPriceAtPurchase(product.getPrice() * quantity);
+             
+            orderItems.add(orderItem);
+
+            total += product.getPrice() * quantity;
+        }
+
+        Order order = new Order();
+        order.setCustomerName(customerName);
+        order.setCustomerEmail(customerEmail);
+        order.setShippingAddress(shippingAddress);
+        order.setOrderItems(orderItems);
+        order.setTotalAmount(total);
+        order.setStatus("CREATED");
+
+        return orderRepository.save(order);
+    }
+
+public Order updateStatus(Long id, String status) {
+Order order = orderRepository.findById(id)
+.orElseThrow(() -> new RuntimeException("Order not found"));
+
+if (!List.of("CREATED", "SHIPPED", "DELIVERED", "CANCELLED").contains(status)) {
+throw new IllegalArgumentException("Invalid status");
+}
+
+order.setStatus(status);
+return orderRepository.save(order);
+}
+} 
