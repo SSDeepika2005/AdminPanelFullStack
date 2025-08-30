@@ -62,4 +62,12 @@ public class ProductService {
                 .filter(p -> maxPrice == null || p.getPrice() <= maxPrice)
                 .collect(Collectors.toList());
     }
+
+    //getting all 
+    public List<Product> allproducts()
+    {
+        return productRepository.findAll();
+    }
 }
+
+

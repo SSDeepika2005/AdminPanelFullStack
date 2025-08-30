@@ -128,8 +128,8 @@ public class OrderController {
     }
 
     
-    @PutMapping("/{id}/status")
-    public Order updateOrderStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
+    @PutMapping("/1/status")
+    public Order updateOrderStatus( Long id, @RequestBody Map<String, String> body) {
         String status = body.get("status");
         return orderService.updateStatus(id, status);
     }

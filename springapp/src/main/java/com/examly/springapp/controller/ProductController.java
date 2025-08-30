@@ -57,6 +57,14 @@ public class ProductController {
         }
     }
 
+    // @GetMapping
+    // public List<Product> getallproduct()
+    // {
+    //     return productService.allproducts();
+    // }
+    
+
+
     @GetMapping
     public ResponseEntity<List<Product>> filterProducts(
             @RequestParam(required = false) String category,
