@@ -11,18 +11,23 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-
+import lombok.NoArgsConstructor;
+@AllArgsConstructor
 @Entity
 @Data
 @Builder
+@NoArgsConstructor
 @Table(name="Order")
 public class Order {
 
+   
+   
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int orderId;
+    private long orderId;
 
    private String customerName;
    private String customerEmail;

@@ -8,9 +8,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@AllArgsConstructor
+@NoArgsConstructor
 @Entity
 @Data
 @Builder 
@@ -21,12 +25,15 @@ public class OrderItem {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private int orderItemId;
 
-    private int productId;
+    private long productId;
     private int quantity;
     private double priceAtPurchase;
     private double subTotal;
+
     @ManyToOne
-    @JoinColumn(name = "orderId")
+    private Product product;
+    @ManyToOne
+    // @JoinColumn(name = "orderId")
     private Order order;
     
 }
