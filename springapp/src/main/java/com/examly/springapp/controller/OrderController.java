@@ -41,14 +41,75 @@ public ResponseEntity<Order>createOrder(@RequestBody OrderCreateRequest dto)
 }
 
    
-}*/
+}
+*/
 
+
+
+// import com.examly.springapp.model.Order;
+// import com.examly.springapp.service.OrderService;
+// import org.springframework.beans.factory.annotation.Autowired;
+// import org.springframework.http.ResponseEntity;
+// import org.springframework.web.bind.annotation.*;
+
+// import java.util.List;
+// import java.util.Map;
+
+// @RestController
+// @RequestMapping("/api/orders")
+// public class OrderController {
+
+//     @Autowired
+//     private OrderService orderService;
+
+   
+//     @PostMapping
+//     public ResponseEntity<Order> createOrder(@RequestBody Map<String, Object> payload) {
+//         Order order = orderService.createOrder(payload);
+//         return ResponseEntity.status(201).body(order); // 201 Created
+//     }
+
+   
+//     @GetMapping
+//     public List<Order> getAllOrders() {
+//         return orderService.getAllOrders();
+//     }
+
+   
+//     @GetMapping("/{id}")
+//     public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
+//         Order order = orderService.getOrderById(id);
+//         if (order == null) {
+//             return ResponseEntity.notFound().build();
+//         }
+//         return ResponseEntity.ok(order);
+//     }
+
+   
+//     @PatchMapping("/{id}/status")
+//     public ResponseEntity<Map<String, Object>> updateOrderStatus(
+//             @PathVariable Long id,
+//             @RequestBody Map<String, String> body) {
+
+//         String status = body.get("status");
+//         Order updated = orderService.updateStatus(id, status);
+
+//         if (updated == null) {
+//             return ResponseEntity.notFound().build();
+//         }
+
+//         // Response only contains { "id": ..., "status": ... }
+//         return ResponseEntity.ok(Map.of(
+//                 "id", updated.getId(),
+//                 "status", updated.getStatus()
+//         ));
+//     }
+// }
 
 
 import com.examly.springapp.model.Order;
 import com.examly.springapp.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -60,25 +121,16 @@ public class OrderController {
     @Autowired
     private OrderService orderService;
 
+   
     @PostMapping
-    public ResponseEntity<?> createOrder(@RequestBody Map<String, Object> payload) {
-        try {
-            Order order = orderService.createOrder(payload);
-            return ResponseEntity.status(201).body(order);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        }
+    public Order createOrder(@RequestBody Map<String, Object> payload) {
+        return orderService.createOrder(payload);
     }
 
-    @PatchMapping("/{id}/status")
-    public ResponseEntity<?> updateStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
-        try {
-            Order updated = orderService.updateStatus(id, body.get("status"));
-            return ResponseEntity.ok(updated);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(404).body(Map.of("message", e.getMessage()));
-        }
+    
+    @PutMapping("/{id}/status")
+    public Order updateOrderStatus(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        String status = body.get("status");
+        return orderService.updateStatus(id, status);
     }
 }
