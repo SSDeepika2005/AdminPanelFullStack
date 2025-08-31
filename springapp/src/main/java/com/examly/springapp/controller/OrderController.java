@@ -112,8 +112,10 @@ import com.examly.springapp.dto.OrderCreateRequest;
 import com.examly.springapp.model.Order;
 import com.examly.springapp.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
 /*
@@ -185,11 +187,24 @@ public class OrderController {
         return ResponseEntity.status(201).body(order);
     }
 
-    @PatchMapping("/{id}/status") 
-    public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
-                                                   @RequestBody Map<String, String> body) {
-        String status = body.get("status");
-        Order updated = orderService.updateStatus(id, status);
-        return ResponseEntity.ok(updated);
+    // @PatchMapping("/{id}/status") 
+    // public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
+    //                                                @RequestBody Map<String, String> body) {
+    //     String status = body.get("status");
+    //     Order updated = orderService.updateStatus(id, status);
+    //     return ResponseEntity.ok(updated);
+    // }
+    @PatchMapping("/{id}/status")
+public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
+                                               @RequestBody Map<String, String> body) {
+    String status = body.get("status");
+    Order updated = orderService.updateStatus(id, status);
+    
+    if (updated == null) { 
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found");
     }
+    
+    return ResponseEntity.ok(updated);
+}
+
 }

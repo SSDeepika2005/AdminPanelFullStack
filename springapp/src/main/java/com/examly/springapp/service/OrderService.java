@@ -85,7 +85,9 @@ import com.examly.springapp.model.Product;
 import com.examly.springapp.repository.OrderRepository;
 import com.examly.springapp.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
 /*
@@ -271,7 +273,7 @@ return orderRepository.save(order);
 
 public Order updateStatus(Long id, String status) {
 Order order = orderRepository.findById(id)
-.orElseThrow(() -> new RuntimeException("Order not found"));
+.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
 
 if (!List.of("PENDING", "CREATED", "SHIPPED", "DELIVERED", "CANCELLED").contains(status)) {
 throw new IllegalArgumentException("Invalid status");
