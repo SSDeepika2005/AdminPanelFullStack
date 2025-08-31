@@ -78,7 +78,7 @@ public class OrderService {
 
 import com.examly.springapp.dto.OrderCreateRequest;
 import com.examly.springapp.dto.OrderItemCreateRequest;
-import com.examly.springapp.exception.CustomExceptionHandler;
+
 import com.examly.springapp.model.Order;
 import com.examly.springapp.model.OrderItem;
 import com.examly.springapp.model.Product;
@@ -153,7 +153,73 @@ order.setStatus(status);
 return orderRepository.save(order);
 }
 } 
-*/
+// */
+// @Service
+// public class OrderService {
+
+//     private final ProductRepository productRepository;
+//     private final OrderRepository orderRepository;
+
+//     @Autowired
+//     public OrderService(ProductRepository productRepository, OrderRepository orderRepository) {
+//         this.productRepository = productRepository;
+//         this.orderRepository = orderRepository;
+//     }
+
+//     public Order createOrder(OrderCreateRequest dto) {
+//         List<OrderItem> orderItems = new ArrayList<>();
+//         double total = 0.0;
+//         Order order = new Order();
+//         for (OrderItemCreateRequest itemDto : dto.getOrderItems()) {
+//             Product product = productRepository.findById(itemDto.getProductId())
+//                     .orElseThrow(() -> new CustomExceptionHandler(itemDto.getProductId()));
+
+//             if (product.getStockQuantity() < itemDto.getQuantity()) {
+//                 throw new IllegalArgumentException("Insufficient stock");
+//             }
+
+//             product.setStockQuantity(product.getStockQuantity() - itemDto.getQuantity());
+//             productRepository.save(product);
+
+//             OrderItem orderItem = new OrderItem();
+//             orderItem.setProduct(product);
+//             orderItem.setQuantity(itemDto.getQuantity());
+//             orderItem.setPriceAtPurchase(product.getPrice()); 
+//             orderItem.setOrder(order);
+//             orderItems.add(orderItem);
+
+//             total += product.getPrice() * itemDto.getQuantity();
+//         }
+
+       
+//         order.setCustomerName(dto.getCustomerName());
+//         order.setCustomerEmail(dto.getCustomerEmail());
+//         order.setShippingAddress(dto.getShippingAddress());
+//         order.setOrderItems(orderItems);
+//         order.setTotalAmount(total);
+//         order.setStatus("PENDING");
+//         order.setOrderDate(java.time.LocalDateTime.now());
+
+//         return orderRepository.save(order);
+//     }
+
+//     public Order updateStatus(Long id, String status) {
+//         Order order = orderRepository.findById(id)
+//                 .orElseThrow(() -> new RuntimeException("Order not found"));
+
+//         if (!List.of("PENDING", "CREATED", "SHIPPED", "DELIVERED", "CANCELLED").contains(status)) {
+//             throw new IllegalArgumentException("Invalid status");
+//         }
+
+//         order.setStatus(status);
+//         return orderRepository.save(order);
+//     }
+// }
+
+
+
+
+
 @Service
 public class OrderService {
 
@@ -170,48 +236,48 @@ public class OrderService {
         List<OrderItem> orderItems = new ArrayList<>();
         double total = 0.0;
         Order order = new Order();
+
         for (OrderItemCreateRequest itemDto : dto.getOrderItems()) {
             Product product = productRepository.findById(itemDto.getProductId())
-                    .orElseThrow(() -> new CustomExceptionHandler(itemDto.getProductId()));
+                    .orElseThrow(() -> new RuntimeException("Product not found"));
 
             if (product.getStockQuantity() < itemDto.getQuantity()) {
                 throw new IllegalArgumentException("Insufficient stock");
             }
 
-            product.setStockQuantity(product.getStockQuantity() - itemDto.getQuantity());
-            productRepository.save(product);
+           product.setStockQuantity(product.getStockQuantity() - itemDto.getQuantity());
+productRepository.save(product);
 
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(product);
-            orderItem.setQuantity(itemDto.getQuantity());
-            orderItem.setPriceAtPurchase(product.getPrice()); 
-            orderItem.setOrder(order);
-            orderItems.add(orderItem);
+OrderItem orderItem = new OrderItem();
+orderItem.setProduct(product);
+orderItem.setQuantity(itemDto.getQuantity());
+orderItem.setPriceAtPurchase(product.getPrice());
+orderItem.setOrder(order);
 
-            total += product.getPrice() * itemDto.getQuantity();
-        }
+orderItems.add(orderItem);
+total += product.getPrice() * itemDto.getQuantity();
+}
 
-       
-        order.setCustomerName(dto.getCustomerName());
-        order.setCustomerEmail(dto.getCustomerEmail());
-        order.setShippingAddress(dto.getShippingAddress());
-        order.setOrderItems(orderItems);
-        order.setTotalAmount(total);
-        order.setStatus("PENDING");
-        order.setOrderDate(java.time.LocalDateTime.now());
+order.setCustomerName(dto.getCustomerName());
+order.setCustomerEmail(dto.getCustomerEmail());
+order.setShippingAddress(dto.getShippingAddress());
+order.setOrderItems(orderItems);
+order.setTotalAmount(total);
+order.setStatus("PENDING");
+order.setOrderDate(java.time.LocalDateTime.now());
 
-        return orderRepository.save(order);
-    }
+return orderRepository.save(order);
+}
 
-    public Order updateStatus(Long id, String status) {
-        Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Order not found"));
+public Order updateStatus(Long id, String status) {
+Order order = orderRepository.findById(id)
+.orElseThrow(() -> new RuntimeException("Order not found"));
 
-        if (!List.of("PENDING", "CREATED", "SHIPPED", "DELIVERED", "CANCELLED").contains(status)) {
-            throw new IllegalArgumentException("Invalid status");
-        }
+if (!List.of("PENDING", "CREATED", "SHIPPED", "DELIVERED", "CANCELLED").contains(status)) {
+throw new IllegalArgumentException("Invalid status");
+}
 
-        order.setStatus(status);
-        return orderRepository.save(order);
-    }
+order.setStatus(status);
+return orderRepository.save(order);
+}
 }

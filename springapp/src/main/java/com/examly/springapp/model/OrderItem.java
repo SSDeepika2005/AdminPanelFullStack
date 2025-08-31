@@ -73,33 +73,65 @@ public class OrderItem {
 */
 
 
-import jakarta.persistence.*;
-import lombok.*;
+// import jakarta.persistence.*;
+// import lombok.*;
 
-@Entity
+// @Entity
+// @Data
+// @NoArgsConstructor
+// @AllArgsConstructor
+// @Builder
+// @Table(name = "order_items")
+// public class OrderItem {
+//     @Id
+//     @GeneratedValue(strategy = GenerationType.IDENTITY)
+//     private Long id;
+
+//     private Integer quantity;
+
+//     private Double priceAtPurchase; // <-- make sure this matches tests
+
+//     @ManyToOne(fetch = FetchType.LAZY)
+//     @JoinColumn(name = "order_id", nullable = false)
+//     @ToString.Exclude
+//     @EqualsAndHashCode.Exclude
+//     private Order order;
+
+//     @ManyToOne(fetch = FetchType.LAZY)
+//     @JoinColumn(name = "product_id", nullable = false)
+//     @ToString.Exclude
+//     @EqualsAndHashCode.Exclude
+//     private Product product;
+// }
+
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 @Data
+@Entity
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-@Table(name = "order_items")
 public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Integer quantity;
-
-    private Double priceAtPurchase; // <-- make sure this matches tests
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "order_id", nullable = false)
-    @ToString.Exclude
-    @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(name = "order_id")
+    @JsonIgnore   // prevent infinite recursion when serializing Order → OrderItem → Order → ...
     private Order order;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id", nullable = false)
-    @ToString.Exclude
-    @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(name = "product_id")
     private Product product;
+
+    private int quantity;
+
+    private double priceAtPurchase;
 }

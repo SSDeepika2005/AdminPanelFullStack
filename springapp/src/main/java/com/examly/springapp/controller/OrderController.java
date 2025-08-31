@@ -139,6 +139,35 @@ public class OrderController {
 }
 */
 
+// @RestController
+// @RequestMapping("/api/orders")
+// public class OrderController {
+
+//     private final OrderService orderService;
+
+//     @Autowired
+//     public OrderController(OrderService orderService) {
+//         this.orderService = orderService;
+//     }
+
+//     @PostMapping
+//     public ResponseEntity<Order> createOrder(@RequestBody OrderCreateRequest dto) {
+//         Order order = orderService.createOrder(dto);
+//         return ResponseEntity.status(201).body(order);
+//     }
+
+//     @PutMapping("/{id}/status")
+//     public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
+//                                                    @RequestBody Map<String, String> body) {
+//         String status = body.get("status");
+//         Order updated = orderService.updateStatus(id, status);
+//         return ResponseEntity.ok(updated);
+//     }
+// }
+
+
+
+
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
@@ -156,7 +185,7 @@ public class OrderController {
         return ResponseEntity.status(201).body(order);
     }
 
-    @PutMapping("/{id}/status")
+    @PatchMapping("/{id}/status") 
     public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
                                                    @RequestBody Map<String, String> body) {
         String status = body.get("status");
@@ -164,4 +193,3 @@ public class OrderController {
         return ResponseEntity.ok(updated);
     }
 }
-
