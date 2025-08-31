@@ -46,6 +46,8 @@ public ResponseEntity<Order>createOrder(@RequestBody OrderCreateRequest dto)
 
 
 
+import com.examly.springapp.dto.OrderCreateRequest;
+
 // import com.examly.springapp.model.Order;
 // import com.examly.springapp.service.OrderService;
 // import org.springframework.beans.factory.annotation.Autowired;
@@ -110,10 +112,11 @@ public ResponseEntity<Order>createOrder(@RequestBody OrderCreateRequest dto)
 import com.examly.springapp.model.Order;
 import com.examly.springapp.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-
+/*
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
@@ -134,3 +137,31 @@ public class OrderController {
         return orderService.updateStatus(id, status);
     }
 }
+*/
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    @Autowired
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Order> createOrder(@RequestBody OrderCreateRequest dto) {
+        Order order = orderService.createOrder(dto);
+        return ResponseEntity.status(201).body(order);
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<Order> updateOrderStatus(@PathVariable Long id,
+                                                   @RequestBody Map<String, String> body) {
+        String status = body.get("status");
+        Order updated = orderService.updateStatus(id, status);
+        return ResponseEntity.ok(updated);
+    }
+}
+

@@ -99,7 +99,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "orders") // avoid reserved SQL word
+@Table(name = "orders") 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -119,6 +119,7 @@ public class Order {
 
     private Double totalAmount;
 
+    @Column(name="order_date")
     private LocalDateTime orderDate;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
